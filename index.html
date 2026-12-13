@@ -1,0 +1,886 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кнопка «До Нового года» со снегопадом — демо и инструкция</title>
+  <meta name="description" content="Демо новогоднего виджета: кнопка с обратным отсчётом до Нового года и переключателем снегопада. Готовый JS-файл и инструкция по подключению к любому сайту.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#04120f" id="theme-color">
+  <script>
+    (function () {
+      var theme = 'dark';
+      try {
+        if (localStorage.getItem('nyw-theme') === 'light') theme = 'light';
+      } catch (e) {
+        /* localStorage недоступен — остаёмся на тёмной теме */
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', theme === 'light' ? '#f7f4ec' : '#04120f');
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23ffd479'/%3E%3Cg stroke='%23241a04' stroke-width='1.7' stroke-linecap='round'%3E%3Cpath d='M12 4v16M4.9 8l14.2 8M19.1 8L4.9 16'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <nav class="nav" aria-label="Основная навигация">
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+              <path d="M12 2.5v19M4.2 7.2l15.6 9.6M19.8 7.2 4.2 16.8"/>
+            </svg>
+          </span>
+          Снежный двор
+        </a>
+        <div class="nav-links">
+          <a href="#features">Возможности</a>
+          <a href="#try">Демо</a>
+          <a href="#install">Подключение</a>
+          <a href="#settings">Настройки</a>
+          <a href="#faq">Вопросы</a>
+        </div>
+        <div class="nav-actions">
+          <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Включить светлую тему" title="Включить светлую тему">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2"/>
+              <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>
+            </svg>
+          </button>
+          <a class="nav-cta" href="newyear-widget.js" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="15" height="15">
+              <path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>
+            </svg>
+            <span>Скачать JS</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= Хиро ================= -->
+    <section class="hero" id="top">
+      <div class="wrap">
+        <span class="eyebrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 2.5v19M4.2 7.2l15.6 9.6M19.8 7.2 4.2 16.8"/>
+          </svg>
+          Демо · новогодний виджет
+        </span>
+        <h1>Кнопка <span class="nowrap">«До Нового года»</span><br><span class="accent-text">со снегопадом</span></h1>
+
+        <div class="hero-grid">
+          <div>
+            <p class="lead">
+              Капсула с обратным отсчётом дней и переключателем снега прямо в кнопке.
+              Ниже — рабочий виджет и инструкция, как поставить такой же на любой сайт.
+            </p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="#install">
+                Как подключить
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6"/>
+                </svg>
+              </a>
+              <button class="btn btn-ghost" type="button" id="open-panel">Открыть точный отсчёт</button>
+            </div>
+            <p class="downloads" data-downloads aria-live="polite">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12M7.5 10.5 12 15l4.5-4.5M4 20h16"/>
+              </svg>
+              <span>Скачали <b data-downloads-count>0</b> <span data-downloads-word>раз</span></span>
+            </p>
+            <ul class="hero-meta">
+              <li>0 зависимостей</li>
+              <li>25 КБ · 7 КБ gzip</li>
+              <li>Canvas 2D</li>
+              <li>localStorage</li>
+              <li>prefers-reduced-motion</li>
+            </ul>
+          </div>
+
+          <aside class="install-card" aria-label="Минимальный код подключения">
+            <div class="install-card__head">
+              <span class="dot" aria-hidden="true"></span>
+              Подключение — 3 строки
+            </div>
+            <pre><code>&lt;script src="/newyear-widget.js" defer
+        data-ny-widget
+        data-position="bottom-right"&gt;&lt;/script&gt;</code></pre>
+            <p class="install-card__foot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+                <path d="M12 2.5v19M4.2 7.2l15.6 9.6M19.8 7.2 4.2 16.8"/>
+              </svg>
+              <span>Виджет уже работает на этой странице — посмотрите в правый нижний угол. На телефоне он тоже есть.</span>
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Возможности ================= -->
+    <section class="section" id="features">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Что внутри</p>
+          <h2>Маленькая кнопка, которая делает праздник</h2>
+          <p>Никакой магии: обычный JS-файл, который сам создаёт разметку, стили, снегопад и хранит выбор пользователя.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="icon-square" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                <rect x="3" y="4.5" width="18" height="16" rx="2.5"/>
+                <path d="M3 9.5h18M8 3v3.5M16 3v3.5"/>
+              </svg>
+            </span>
+            <h3>Отсчёт без перезагрузки</h3>
+            <p>Дни до 1 января следующего года пересчитываются сами. В раскрывающейся панели — дни, часы, минуты и секунды.</p>
+          </article>
+
+          <article class="card">
+            <span class="icon-square" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                <path d="M12 2.5v19M4.2 7.2l15.6 9.6M19.8 7.2 4.2 16.8"/>
+                <path d="M12 6.2 9.9 7.8M12 6.2l2.1 1.6M12 17.8l-2.1 1.6M12 17.8l2.1 1.6"/>
+              </svg>
+            </span>
+            <h3>Снег включается из кнопки</h3>
+            <p>Снежинка справа — это переключатель. Один клик, и снегопад исчезает; выбор запоминается в localStorage.</p>
+          </article>
+
+          <article class="card">
+            <span class="icon-square" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8.5 6 3 12l5.5 6M15.5 6 21 12l-5.5 6"/>
+              </svg>
+            </span>
+            <h3>Один файл, ноль зависимостей</h3>
+            <p>Разметка, CSS и анимация создаются на месте. Ни jQuery, ни картинок, ни внешних шрифтов — только ванильный JS.</p>
+          </article>
+
+          <article class="card">
+            <span class="icon-square" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="3"/>
+                <path d="M3 9h18M9 21V9"/>
+              </svg>
+            </span>
+            <h3>Не мешает сайту</h3>
+            <p>Снег рисуется на отдельном canvas с <code class="inline-code">pointer-events: none</code>, а в неактивной вкладке анимация встаёт на паузу.</p>
+          </article>
+
+          <article class="card">
+            <span class="icon-square" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="5" r="2"/>
+                <path d="M5 9.5h14M12 9.5V15M12 15l-3.5 5.5M12 15l3.5 5.5"/>
+              </svg>
+            </span>
+            <h3>Доступность</h3>
+            <p>aria-pressed и aria-expanded, закрытие по Esc, видимый фокус, поддержка prefers-reduced-motion и работа с клавиатуры.</p>
+          </article>
+
+          <article class="card">
+            <span class="icon-square" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="7" y="2.5" width="10" height="19" rx="2.5"/>
+                <path d="M11 18.5h2"/>
+              </svg>
+            </span>
+            <h3>Адаптивность</h3>
+            <p>Четыре позиции на экране, компактный вид на телефонах и ограничение DPR двойкой — чтобы не жечь батарею.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Демо ================= -->
+    <section class="section" id="try">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Демо</p>
+          <h2>Попробуйте прямо сейчас</h2>
+          <p>Виджет подключён к этой странице так же, как вы подключите его к своей. Все сценарии работают по-настоящему.</p>
+        </div>
+
+        <div class="try-grid">
+          <ol class="try-list">
+            <li>
+              <b>Выключите снег</b>
+              Нажмите снежинку справа в кнопке: снегопад исчезнет, снежинка перечеркнётся. Обновите страницу — выбор сохранится.
+            </li>
+            <li>
+              <b>Раскройте отсчёт</b>
+              Клик по тексту кнопки показывает дни, часы, минуты и секунды до полуночи 31 декабря. Esc или клик мимо — закрыть.
+            </li>
+            <li>
+              <b>Управляйте из кода</b>
+              Виджет доступен как <code class="inline-code">window.NYWidget</code>: включает снег, открывает панель и удаляет себя со страницы.
+            </li>
+          </ol>
+
+          <aside class="try-aside">
+            <h3>API виджета</h3>
+            <p>Проверьте здесь — на вашем сайте доступны те же методы.</p>
+            <div class="api-row">
+              <button class="btn" type="button" data-api="on">Снег: вкл</button>
+              <button class="btn" type="button" data-api="off">Снег: выкл</button>
+              <button class="btn" type="button" data-api="panel">Отсчёт</button>
+              <button class="btn" type="button" data-api="refresh">Пересчитать</button>
+            </div>
+            <p class="api-state">Сейчас: снег <b id="api-snow">…</b>, до Нового года <b id="api-days">…</b>.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Установка ================= -->
+    <section class="section" id="install">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Инструкция</p>
+          <h2>Как подключить к своему сайту</h2>
+          <p>Нужен доступ к файлам сайта или возможность вставить HTML-блок. Отдельный CSS, шрифты и картинки не требуются — виджет создаёт всё сам.</p>
+        </div>
+
+        <div class="steps">
+          <article class="step">
+            <div class="step__num">1</div>
+            <div>
+              <h3>Скачайте newyear-widget.js</h3>
+              <p>
+                <a href="newyear-widget.js" download>Скачайте файл</a> и положите его в корень сайта
+                рядом с index.html или в папку <code class="inline-code">/assets/js/</code>.
+                Внутри — весь код: разметка, стили, снегопад и логика отсчёта.
+              </p>
+              <p>Файл можно переименовать, но тогда поправьте путь в следующем шаге.</p>
+            </div>
+          </article>
+
+          <article class="step">
+            <div class="step__num">2</div>
+            <div>
+              <h3>Вставьте один тег перед <code class="inline-code">&lt;/body&gt;</code></h3>
+              <p>Атрибут <code class="inline-code">data-ny-widget</code> — обязательный маркер: по нему скрипт находит свои настройки. Остальное опционально.</p>
+              <div class="code">
+                <div class="code__bar">
+                  <span class="code__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="code__name">index.html — перед закрывающим тегом body</span>
+                  <button class="code__copy" type="button" data-copy="#code-install">Копировать</button>
+                </div>
+                <pre id="code-install"><code>&lt;script src="/newyear-widget.js" defer
+        data-ny-widget
+        data-position="bottom-right"&gt;&lt;/script&gt;</code></pre>
+              </div>
+              <p>Атрибут <code class="inline-code">defer</code> важен: скрипт выполнится после разбора страницы и не задержит её отрисовку.</p>
+            </div>
+          </article>
+
+          <article class="step">
+            <div class="step__num">3</div>
+            <div>
+              <h3>Настройте под свой дизайн</h3>
+              <p>Цвета, подпись и угол экрана задаются data-атрибутами на том же теге. Пример для тёмно-синей темы и левого нижнего угла:</p>
+              <div class="code">
+                <div class="code__bar">
+                  <span class="code__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="code__name">Кастомизация</span>
+                  <button class="code__copy" type="button" data-copy="#code-custom">Копировать</button>
+                </div>
+                <pre id="code-custom"><code>&lt;script src="/assets/js/newyear-widget.js" defer
+        data-ny-widget
+        data-position="bottom-left"
+        data-label="До 2027 года"
+        data-accent="#123a6b"
+        data-accent-2="#081a33"
+        data-gold="#9cc4ff"
+        data-flake-color="#cfe2ff"&gt;&lt;/script&gt;</code></pre>
+              </div>
+              <p>Полный список — в <a href="#settings">таблице настроек</a>.</p>
+            </div>
+          </article>
+
+          <article class="step">
+            <div class="step__num">4</div>
+            <div>
+              <h3>Проверьте результат</h3>
+              <ul class="checklist">
+                <li>Кнопка появилась в выбранном углу и показывает число дней.</li>
+                <li>Снег идёт, снежинка его выключает и включает обратно.</li>
+                <li>После перезагрузки страницы выбор снега сохранился.</li>
+                <li>Клик по тексту раскрывает точный отсчёт, Esc его закрывает.</li>
+                <li>На телефоне кнопка не перекрывает важные элементы и меню.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Настройки ================= -->
+    <section class="section" id="settings">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Настройки</p>
+          <h2>Атрибуты и API</h2>
+          <p>Всё настраивается на теге скрипта. Ничего дополнительно инициализировать не нужно.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <caption class="sr-only">Атрибуты виджета</caption>
+            <thead>
+              <tr>
+                <th scope="col">Атрибут</th>
+                <th scope="col">По умолчанию</th>
+                <th scope="col">Что делает</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>data-position</code></td>
+                <td><code>bottom-right</code></td>
+                <td>Угол экрана: <code>bottom-right</code>, <code>bottom-left</code>, <code>top-right</code>, <code>top-left</code>.</td>
+              </tr>
+              <tr>
+                <td><code>data-snow</code></td>
+                <td><code>on</code></td>
+                <td>Начальное состояние снега, если пользователь ещё не делал выбор. <code>off</code> — снег выключен по умолчанию.</td>
+              </tr>
+              <tr>
+                <td><code>data-remember</code></td>
+                <td><code>on</code></td>
+                <td><code>off</code> — не запоминать выбор снега в localStorage.</td>
+              </tr>
+              <tr>
+                <td><code>data-label</code></td>
+                <td><code>До Нового года</code></td>
+                <td>Подпись над числом. Например, «До 2027 года» или «Праздник уже близко».</td>
+              </tr>
+              <tr>
+                <td><code>data-accent</code></td>
+                <td><code>#0d5c46</code></td>
+                <td>Основной цвет капсулы.</td>
+              </tr>
+              <tr>
+                <td><code>data-accent-2</code></td>
+                <td><code>#062a22</code></td>
+                <td>Второй цвет градиента капсулы.</td>
+              </tr>
+              <tr>
+                <td><code>data-gold</code></td>
+                <td><code>#ffd479</code></td>
+                <td>Акцент: единица измерения и перечёркивание снежинки.</td>
+              </tr>
+              <tr>
+                <td><code>data-flake-color</code></td>
+                <td><code>#ffffff</code></td>
+                <td>Цвет снежинок. Для светлых сайтов поставьте, например, <code>#7ba7dc</code>.</td>
+              </tr>
+              <tr>
+                <td><code>data-z</code></td>
+                <td><code>2147483000</code></td>
+                <td>z-index кнопки. Слой снега рисуется на два уровня ниже.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="settings-note">
+          Дата всегда — 1 января следующего года; меняется в функции <code class="inline-code">newYearTarget()</code> в начале файла.
+          Белые снежинки на белом фоне незаметны — для светлых сайтов задайте цвет через <code class="inline-code">data-flake-color</code>.
+        </p>
+
+        <div class="section-head" style="margin-top: 44px;">
+          <h3 style="font-size: 20px; margin-bottom: 4px;">JavaScript API</h3>
+          <p>Если снегом управляет сам сайт — например, по клику на баннер.</p>
+        </div>
+
+        <div class="code">
+          <div class="code__bar">
+            <span class="code__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="code__name">Управление виджетом</span>
+            <button class="code__copy" type="button" data-copy="#code-api">Копировать</button>
+          </div>
+          <pre id="code-api"><code>NYWidget.toggleSnow();     // включить / выключить снегопад
+NYWidget.setSnow(false);   // только выключить
+NYWidget.isSnowing();      // true | false
+NYWidget.setFlakeColor("#6f9fd8"); // цвет снежинок
+NYWidget.openPanel();      // раскрыть точный отсчёт
+NYWidget.closePanel();     // закрыть
+NYWidget.refresh();        // пересчитать дни
+NYWidget.destroy();        // полностью убрать виджет со страницы</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CMS ================= -->
+    <section class="section" id="cms">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Готовые рецепты</p>
+          <h2>WordPress, Tilda, Bitrix, Joomla, React</h2>
+          <p>Виджет — обычный внешний скрипт, поэтому ставится в любую CMS без плагинов и сборки.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Платформы">
+          <button class="tab" type="button" role="tab" aria-selected="true" aria-controls="panel-wp" id="tab-wp" data-tab="wp">WordPress</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-tilda" id="tab-tilda" data-tab="tilda" tabindex="-1">Tilda</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-bitrix" id="tab-bitrix" data-tab="bitrix" tabindex="-1">Bitrix</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-joomla" id="tab-joomla" data-tab="joomla" tabindex="-1">Joomla</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-react" id="tab-react" data-tab="react" tabindex="-1">React / Next</button>
+        </div>
+
+        <div class="tab-panel" id="panel-wp" role="tabpanel" aria-labelledby="tab-wp">
+          <div class="code">
+            <div class="code__bar">
+              <span class="code__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="code__name">functions.php дочерней темы</span>
+              <button class="code__copy" type="button" data-copy="#code-wp">Копировать</button>
+            </div>
+            <pre id="code-wp"><code>&lt;?php
+add_action('wp_footer', function () {
+    $url = get_stylesheet_directory_uri() . '/js/newyear-widget.js';
+    ?&gt;
+    &lt;script src="&lt;?php echo esc_url($url); ?&gt;" defer data-ny-widget&gt;&lt;/script&gt;
+    &lt;?php
+});</code></pre>
+          </div>
+          <p>Без правки кода: плагин WPCode или «Insert Headers and Footers» — вставьте HTML-тег скрипта в футер.</p>
+        </div>
+
+        <div class="tab-panel" id="panel-tilda" role="tabpanel" aria-labelledby="tab-tilda" hidden>
+          <div class="code">
+            <div class="code__bar">
+              <span class="code__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="code__name">Блок T123 «HTML-код»</span>
+              <button class="code__copy" type="button" data-copy="#code-tilda">Копировать</button>
+            </div>
+            <pre id="code-tilda"><code>&lt;script src="https://ваш-сайт.ru/newyear-widget.js" defer
+        data-ny-widget
+        data-position="bottom-right"&gt;&lt;/script&gt;</code></pre>
+          </div>
+          <p>Поставьте блок в футер и включите «Показывать на всех страницах». Файл загрузите в «Файлы» Tilda и подставьте прямую ссылку.</p>
+        </div>
+
+        <div class="tab-panel" id="panel-bitrix" role="tabpanel" aria-labelledby="tab-bitrix" hidden>
+          <div class="code">
+            <div class="code__bar">
+              <span class="code__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="code__name">footer.php шаблона сайта</span>
+              <button class="code__copy" type="button" data-copy="#code-bitrix">Копировать</button>
+            </div>
+            <pre id="code-bitrix"><code>&lt;script src="&lt;?= SITE_TEMPLATE_PATH ?&gt;/js/newyear-widget.js"
+        defer data-ny-widget&gt;&lt;/script&gt;</code></pre>
+          </div>
+          <p>Файл положите в <code class="inline-code">/bitrix/templates/ваш_шаблон/js/</code>. Если шаблон кэшируется — сбросьте кеш после правки.</p>
+        </div>
+
+        <div class="tab-panel" id="panel-joomla" role="tabpanel" aria-labelledby="tab-joomla" hidden>
+          <div class="code">
+            <div class="code__bar">
+              <span class="code__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="code__name">templates/ВАШ_ШАБЛОН/index.php</span>
+              <button class="code__copy" type="button" data-copy="#code-joomla">Копировать</button>
+            </div>
+            <pre id="code-joomla"><code>&lt;?php // перед &lt;/body&gt; ?&gt;
+&lt;script src="&lt;?php echo \Joomla\CMS\Uri\Uri::root(); ?&gt;images/newyear-widget.js"
+        defer data-ny-widget&gt;&lt;/script&gt;</code></pre>
+          </div>
+          <p>
+            Файл загрузите через «Система → Медиа-менеджер» в <code class="inline-code">/images/</code>
+            или по FTP. Тег можно вставить в <code class="inline-code">index.php</code> шаблона
+            (Система → Шаблоны сайта → файлы шаблона) либо в модуль «Пользовательский HTML»
+            с переключённым на «Нет» редактором. После правки очистите кеш Joomla.
+          </p>
+          <p>
+            Для Joomla 3 используйте <code class="inline-code">JUri::root()</code> вместо
+            <code class="inline-code">Uri::root()</code>. Если файл лежит в другом месте,
+            поправьте путь после <code class="inline-code">Uri::root()</code>.
+          </p>
+        </div>
+
+        <div class="tab-panel" id="panel-react" role="tabpanel" aria-labelledby="tab-react" hidden>
+          <div class="code">
+            <div class="code__bar">
+              <span class="code__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="code__name">NewYearWidget.jsx</span>
+              <button class="code__copy" type="button" data-copy="#code-react">Копировать</button>
+            </div>
+            <pre id="code-react"><code>import { useEffect } from "react";
+
+export default function NewYearWidget() {
+  useEffect(() =&gt; {
+    const src = "/newyear-widget.js";
+    if (document.querySelector(`script[data-ny-widget][src="${src}"]`)) return;
+
+    const script = document.createElement("script");
+    script.src = src;
+    script.defer = true;
+    script.setAttribute("data-ny-widget", "");
+    script.setAttribute("data-position", "bottom-right");
+    document.body.appendChild(script);
+
+    return () =&gt; {
+      window.NYWidget?.destroy();
+      script.remove();
+    };
+  }, []);
+
+  return null;
+}</code></pre>
+          </div>
+          <p>Тот же приём для Vue и Svelte: монтируйте скрипт в onMounted / onMount, удаляйте через destroy().</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="section" id="faq">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Вопросы</p>
+          <h2>Коротко о важном</h2>
+        </div>
+
+        <div class="faq">
+          <details>
+            <summary>Снег не идёт — что проверить?</summary>
+            <p>Скорее всего, у пользователя включён режим уменьшения движения: при <code class="inline-code">prefers-reduced-motion: reduce</code> снег по умолчанию выключен. Проверьте состояние через <code class="inline-code">NYWidget.isSnowing()</code> и включите вручную. Второй вариант — снег был выключен раньше и сохранён в localStorage.</p>
+          </details>
+
+          <details>
+            <summary>Как поменять дату или текст?</summary>
+            <p>Подпись меняется атрибутом <code class="inline-code">data-label</code>. Дата всегда 1 января следующего года — она вычисляется в функции <code class="inline-code">newYearTarget()</code>; если нужен другой праздник, поправьте её в файле.</p>
+          </details>
+
+          <details>
+            <summary>Виджет замедлит сайт?</summary>
+            <p>Нет. Это один файл на 25 КБ (7 КБ в gzip), без библиотек и внешних запросов. Снежинки рисуются в canvas, их количество зависит от площади экрана (30–180), DPR ограничен двойкой, а в скрытой вкладке анимация останавливается.</p>
+          </details>
+
+          <details>
+            <summary>На светлом сайте снежинки не видны</summary>
+            <p>Задайте <code class="inline-code">data-flake-color="#7ba7dc"</code> — у снежинок есть лёгкое голубое свечение, и на белом фоне они читаются. Тёмно-синий вариант тоже подойдёт: <code class="inline-code">#5f86c9</code>.</p>
+          </details>
+
+          <details>
+            <summary>Можно ли поставить несколько виджетов на страницу?</summary>
+            <p>Нет, виджет один на страницу: скрипт защищён от повторной инициализации. Если нужно другое поведение — используйте API, а не второй тег.</p>
+          </details>
+
+          <details>
+            <summary>Как полностью убрать виджет?</summary>
+            <p>Уберите тег скрипта или вызовите <code class="inline-code">NYWidget.destroy()</code> — он удалит кнопку, панель и canvas, остановит анимацию и снимет обработчики.</p>
+          </details>
+
+          <details>
+            <summary>Работает ли на localhost и без интернета?</summary>
+            <p>Да, файл локальный и не ходит в сеть. Единственное исключение — localStorage на <code class="inline-code">file://</code> в некоторых браузерах недоступен: виджет работает, но выбор снега не запомнится.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <p>Демо новогоднего виджета · <span id="year">2026</span> · файл <a href="newyear-widget.js" download>newyear-widget.js</a></p>
+      <div class="footer-links">
+        <a href="example.html">Минимальный пример</a>
+        <a href="#install">Подключение</a>
+        <a href="#settings">Настройки</a>
+        <a href="#faq">Вопросы</a>
+        <a href="#top">Наверх</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Виджет. Именно эту строку нужно скопировать на свой сайт. -->
+  <script src="newyear-widget.js" defer
+          data-ny-widget
+          data-position="bottom-right"
+          data-label="До Нового года"></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------- Мелочи страницы: тост и копирование ---------- */
+
+      var toast = document.getElementById('toast');
+      var toastTimer = 0;
+
+      function showToast(text) {
+        if (!toast) return;
+        toast.textContent = text;
+        toast.classList.add('is-on');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('is-on');
+        }, 1800);
+      }
+
+      function legacyCopy(text) {
+        var area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.top = '-1000px';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        var ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (e) {
+          ok = false;
+        }
+        document.body.removeChild(area);
+        return ok;
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text).then(
+            function () { return true; },
+            function () { return legacyCopy(text); }
+          );
+        }
+        return Promise.resolve(legacyCopy(text));
+      }
+
+      Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (button) {
+        button.addEventListener('click', function () {
+          var target = document.querySelector(button.getAttribute('data-copy'));
+          if (!target) return;
+          var text = (target.innerText || target.textContent || '').replace(/\n{3,}/g, '\n\n').trim();
+          copyText(text).then(function (ok) {
+            showToast(ok ? 'Код скопирован' : 'Не удалось скопировать — выделите вручную');
+          });
+        });
+      });
+
+      /* ---------- Вкладки CMS ---------- */
+
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-tab]'));
+
+      function selectTab(id) {
+        tabs.forEach(function (tab) {
+          var active = tab.getAttribute('data-tab') === id;
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+          tab.tabIndex = active ? 0 : -1;
+          var panel = document.getElementById(tab.getAttribute('aria-controls'));
+          if (panel) panel.hidden = !active;
+        });
+      }
+
+      tabs.forEach(function (tab, index) {
+        tab.addEventListener('click', function () {
+          selectTab(tab.getAttribute('data-tab'));
+        });
+        tab.addEventListener('keydown', function (event) {
+          if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+          event.preventDefault();
+          var next = tabs[(index + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+          next.focus();
+          selectTab(next.getAttribute('data-tab'));
+        });
+      });
+
+      /* ---------- API-демо ---------- */
+
+      function syncState() {
+        var snowEl = document.getElementById('api-snow');
+        var daysEl = document.getElementById('api-days');
+        if (!snowEl || !daysEl) return;
+
+        if (!window.NYWidget) {
+          snowEl.textContent = 'загружается';
+          return;
+        }
+
+        snowEl.textContent = window.NYWidget.isSnowing() ? 'включён' : 'выключен';
+        var number = document.querySelector('.nyw__num');
+        var unit = document.querySelector('.nyw__unit');
+        daysEl.textContent = number ? number.textContent + ' ' + unit.textContent : '—';
+      }
+
+      Array.prototype.forEach.call(document.querySelectorAll('[data-api]'), function (button) {
+        button.addEventListener('click', function () {
+          if (!window.NYWidget) return;
+          var action = button.getAttribute('data-api');
+          if (action === 'on') window.NYWidget.setSnow(true);
+          if (action === 'off') window.NYWidget.setSnow(false);
+          if (action === 'panel') window.NYWidget.openPanel();
+          if (action === 'refresh') window.NYWidget.refresh();
+          syncState();
+        });
+      });
+
+      var openPanel = document.getElementById('open-panel');
+      if (openPanel) {
+        openPanel.addEventListener('click', function () {
+          if (window.NYWidget) window.NYWidget.openPanel();
+        });
+      }
+
+      /* ---------- Счётчик скачиваний ---------- */
+
+      var COUNTER = {
+        base: 'https://abacus.jasoncameron.dev',
+        namespace: 'snezhny-dvor',
+        key: 'newyear-widget-downloads'
+      };
+      var countedKey = 'nyw-download-counted';
+      var counted = false;
+
+      try {
+        counted = localStorage.getItem(countedKey) === '1';
+      } catch (e) {
+        counted = false;
+      }
+
+      function plural(number, forms) {
+        var n10 = number % 10;
+        var n100 = number % 100;
+        if (n10 === 1 && n100 !== 11) return forms[0];
+        if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) return forms[1];
+        return forms[2];
+      }
+
+      function formatNumber(number) {
+        try {
+          return new Intl.NumberFormat('ru-RU').format(number);
+        } catch (e) {
+          return String(number);
+        }
+      }
+
+      function renderDownloads(value) {
+        if (typeof value !== 'number' || !isFinite(value)) return;
+        Array.prototype.forEach.call(document.querySelectorAll('[data-downloads]'), function (el) {
+          el.classList.add('is-visible');
+        });
+        Array.prototype.forEach.call(document.querySelectorAll('[data-downloads-count]'), function (el) {
+          el.textContent = formatNumber(value);
+        });
+        var word = plural(value, ['раз', 'раза', 'раз']);
+        Array.prototype.forEach.call(document.querySelectorAll('[data-downloads-word]'), function (el) {
+          el.textContent = word;
+        });
+      }
+
+      function counterRequest(action) {
+        return fetch(COUNTER.base + '/' + action + '/' + COUNTER.namespace + '/' + COUNTER.key, {
+          cache: 'no-store'
+        }).then(function (response) {
+          if (response.status === 404) return { value: 0 };
+          if (!response.ok) throw new Error('counter ' + response.status);
+          return response.json();
+        });
+      }
+
+      function registerDownload() {
+        if (counted) return;
+        counted = true;
+        try {
+          localStorage.setItem(countedKey, '1');
+        } catch (e) {
+          /* без localStorage считаем каждый клик */
+        }
+        counterRequest('hit')
+          .then(function (data) {
+            renderDownloads(Number(data.value) || 0);
+          })
+          .catch(function () {
+            counted = false;
+            try {
+              localStorage.removeItem(countedKey);
+            } catch (e) {
+              /* ignore */
+            }
+          });
+      }
+
+      Array.prototype.forEach.call(document.querySelectorAll('a[download]'), function (link) {
+        link.addEventListener('click', registerDownload);
+      });
+
+      counterRequest('get')
+        .then(function (data) {
+          renderDownloads(Number(data.value) || 0);
+        })
+        .catch(function () {
+          /* счётчик недоступен — просто не показываем */
+        });
+
+      /* ---------- Светлая и тёмная тема ---------- */
+
+      var themeToggle = document.getElementById('theme-toggle');
+      var themeColorMeta = document.getElementById('theme-color');
+      var THEME_COLORS = { dark: '#04120f', light: '#f7f4ec' };
+      var SNOW_COLORS = { dark: '#ffffff', light: '#6f9fd8' };
+
+      function currentTheme() {
+        return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      }
+
+      function applyWidgetSnow(theme) {
+        if (window.NYWidget && typeof window.NYWidget.setFlakeColor === 'function') {
+          window.NYWidget.setFlakeColor(SNOW_COLORS[theme]);
+        }
+      }
+
+      function applyTheme(theme, persist) {
+        document.documentElement.setAttribute('data-theme', theme);
+        if (themeToggle) {
+          var toLight = theme === 'dark';
+          var label = toLight ? 'Включить светлую тему' : 'Включить тёмную тему';
+          themeToggle.setAttribute('aria-label', label);
+          themeToggle.title = label;
+        }
+        if (themeColorMeta) themeColorMeta.setAttribute('content', THEME_COLORS[theme]);
+        applyWidgetSnow(theme);
+        if (persist) {
+          try {
+            localStorage.setItem('nyw-theme', theme);
+          } catch (e) {
+            /* ignore */
+          }
+        }
+      }
+
+      if (themeToggle) {
+        themeToggle.addEventListener('click', function () {
+          applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true);
+        });
+      }
+
+      document.addEventListener('nyw:ready', function () {
+        applyWidgetSnow(currentTheme());
+      });
+
+      applyTheme(currentTheme(), false);
+
+      setInterval(syncState, 1000);
+      window.addEventListener('load', syncState);
+
+      var year = document.getElementById('year');
+      if (year) year.textContent = String(new Date().getFullYear());
+    })();
+  </script>
+</body>
+</html>
